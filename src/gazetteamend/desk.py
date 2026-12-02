@@ -8,6 +8,7 @@ from .folio_lineage import service as folio_lineage
 from .publication_window import service as publication_window
 from .retraction_registry import service as retraction_registry
 from .map_locator import service as map_locator
+from .errata_pair import service as errata_pair
 
 ORDER = (placename_normalizer, map_cards, district_boundaries, folio_lineage, publication_window, retraction_registry, map_locator)
 OPERATORS = {module.STAGE: module for module in ORDER}
@@ -121,11 +122,16 @@ class GazetteDesk:
                 if module is INVENTORY:
                     frame.indexed = self.journal.find_refs(db, module.STAGE, profile, frame.district_terms)
                 module.evaluate(frame, rows)
+            # 勘误对是跑完所有规则后的读模型：用同一发布版本的 map_cards 全量记录
+            # 组装可对勘一对、同图号待核与缺版裁决；不改变既有 result 排序。
+            inventory_rows = source.get(map_cards.STAGE, (0, '', []))[2]
+            errata_pair.evaluate(frame, inventory_rows)
             exposure = self.journal.record_lookup(db, demand, revision, frame.shelf_trace.get('remember'),
                                                   len(frame.shelf_links), frame.shelf_trace.pop('allocation', None))
         for private_field in ('remember',):
             frame.shelf_trace.pop(private_field, None)
         return {'revision': revision, 'request': exposure, 'profiles': frame.card_releases, 'result': frame.shelf_links,
+                'pairs': frame.errata_pairs,
                 'context': frame.shelf_trace, 'reasons': dict(sorted(frame.shelf_exclusions.items()))}
 
     def feedback(self, raw, actor=None):

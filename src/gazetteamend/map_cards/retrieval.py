@@ -56,7 +56,9 @@ def permitted(frame, row):
 RRF_OFFSET = 10
 LEXICAL_WEIGHT = 1.3
 DOMAIN_WEIGHT = 0.65
+LINEAGE_WEIGHT = 0.5
 DOMAIN_LABEL = 'district_boundaries'
+LINEAGE_LABEL = 'errata_lineage'
 
 def domain_lane(frame, inventory):
     # A shelf-mark lookup is exact and independent of whether a migration renamed the place.
@@ -64,6 +66,42 @@ def domain_lane(frame, inventory):
     if not isinstance(number, str) or not number.strip():
         return ()
     return tuple(ref for ref, entry in sorted(inventory.items()) if entry.folio_details.get('folio') == number)
+
+
+def lineage_link_weight(a, b):
+    # One-hop catalogue lineage between two图签：题名改了也能沿受控关键词/别名/图号找回。
+    left, right = a.folio_details, b.folio_details
+    weight = 0.0
+    if left.get('folio') and left.get('folio') == right.get('folio'):
+        weight += 2.0
+    if left.get('location_code') and left.get('location_code') == right.get('location_code'):
+        weight += 1.0
+    weight += 0.5 * len(set(a.keywords) & set(b.keywords))
+    weight += 1.5 * len(set(left.get('secondary_aliases', ())) & set(right.get('secondary_aliases', ())))
+    trace_a = left.get('source_trace') if isinstance(left.get('source_trace'), dict) else None
+    trace_b = right.get('source_trace') if isinstance(right.get('source_trace'), dict) else None
+    if trace_a and trace_b and trace_a.get('batch') and trace_a.get('batch') == trace_b.get('batch'):
+        weight += 2.0
+    return weight
+
+
+def lineage_lane(frame, visible, seeds):
+    # 旧题名只召回一版时，从已召回的图签沿馆藏血缘扩展一跳，找回改了题名的勘误另一版。
+    seed_set = set(seeds)
+    scored = []
+    for ref, record in visible.items():
+        if ref in seed_set:
+            continue
+        best = 0.0
+        for seed_ref in seed_set:
+            seed = visible.get(seed_ref)
+            if seed is None:
+                continue
+            best = max(best, lineage_link_weight(seed, record))
+        if best > 0:
+            scored.append((best, ref))
+    scored.sort(key=lambda pair: (-pair[0], pair[1]))
+    return tuple(ref for _, ref in scored[:20])
 
 
 def ordered(scored):
@@ -82,7 +120,8 @@ def reciprocal(lanes):
 def augment(frame, visible):
     rank_based = tuple(item.ref for item in frame.ordered())
     policy_based = domain_lane(frame, visible)
-    fused = reciprocal(((LEXICAL_WEIGHT, rank_based), (DOMAIN_WEIGHT, policy_based)))
+    lineage_based = lineage_lane(frame, visible, set(rank_based) | set(policy_based))
+    fused = reciprocal(((LEXICAL_WEIGHT, rank_based), (DOMAIN_WEIGHT, policy_based), (LINEAGE_WEIGHT, lineage_based)))
     for ref, normal in fused.items():
         previous = frame.located_figures.get(ref)
         listing = visible[ref]
@@ -91,9 +130,11 @@ def augment(frame, visible):
                                      'keywords': listing.keywords, 'matched': []}
         else:
             folio_details = previous.folio_details
-        methods = tuple(method for method, ordering in (('term', rank_based), (DOMAIN_LABEL, policy_based)) if ref in ordering)
+        methods = tuple(method for method, ordering in (('term', rank_based), (DOMAIN_LABEL, policy_based),
+                                                        (LINEAGE_LABEL, lineage_based)) if ref in ordering)
         frame.located_figures[ref] = CatalogueFigure(ref, listing.label, listing.group, folio_details | {'recall': methods}).vote('rank_fusion', normal * RRF_OFFSET)
-    frame.shelf_trace['recall'] = {'terms': len(rank_based), DOMAIN_LABEL: len(policy_based)}
+    frame.shelf_trace['recall'] = {'terms': len(rank_based), DOMAIN_LABEL: len(policy_based),
+                                   LINEAGE_LABEL: len(lineage_based)}
 
 
 def check_folio_ratio(record, target):

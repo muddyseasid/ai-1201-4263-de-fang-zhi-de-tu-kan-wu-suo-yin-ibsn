@@ -158,6 +158,8 @@ class ShelfReview:
     withdrawn: set[str] = field(default_factory=set)
     shelf_trace: dict = field(default_factory=dict)
     shelf_links: list[dict] = field(default_factory=list)
+    rejected: dict[str, str] = field(default_factory=dict)
+    errata_pairs: list[dict] = field(default_factory=list)
 
     def __post_init__(self):
         self.district_terms = self.district_terms or terms(self.demand.query)
@@ -165,6 +167,7 @@ class ShelfReview:
     def reject(self, reference, reason):
         if self.located_figures.pop(reference, None) is not None:
             self.shelf_exclusions[reason] += 1
+            self.rejected[reference] = reason
 
     def ordered(self):
         return sorted(self.located_figures.values(), key=lambda entry: (-entry.score, entry.ref))
@@ -197,6 +200,9 @@ def validate_request_filters(submitted):
     if 'folio_hint' in submitted:
         folio_hint = submitted['folio_hint']
         checked['folio_hint'] = text(folio_hint, 'folio_hint', 120)
+    if 'named_edition' in submitted:
+        # 馆员点名要对勘的版次：ref、题名或 edition_at 戳记；缺失/未来不得用邻近版凑数。
+        checked['named_edition'] = text(submitted['named_edition'], 'named_edition', 120)
     if 'as_of' in submitted:
         as_of = submitted['as_of']
         checked['as_of'] = instant(as_of, 'as_of')
