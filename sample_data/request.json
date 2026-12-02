@@ -1,0 +1,16 @@
+{
+  "query": "东埠 候船 渡埠图",
+  "at": 20000,
+  "actor": "operator",
+  "scope": "desk",
+  "limit": 5,
+  "facts": {
+    "district": "east",
+    "folio_hint": "east-v2",
+    "as_of": 20000,
+    "year_at": 20000,
+    "requested_scale": 80.0,
+    "queried_east_extent": 4.0,
+    "max_revision_gap": 8.0
+  }
+}

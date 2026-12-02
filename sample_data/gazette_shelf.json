@@ -1,0 +1,452 @@
+{
+  "seed": {
+    "command": "load-baseline",
+    "expected": 0,
+    "reason": "导入当前在用台账",
+    "operations": {
+      "placename_normalizer": [
+        {
+          "ref": "desk-phrase",
+          "form": "东埠",
+          "expansions": [
+            "河街图页"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        },
+        {
+          "ref": "regional-phrase",
+          "form": "候船",
+          "expansions": [
+            "waterfront"
+          ],
+          "scope": "global",
+          "starts": 19720
+        }
+      ],
+      "map_cards": [
+        {
+          "ref": "replacement-a",
+          "label": "东埠二卷渡埠勘误图",
+          "group": "north",
+          "field": "河街图页 渡口。东埠 候船 渡埠图。",
+          "keywords": [
+            "河街图页",
+            "渡口",
+            "waterfront"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": 20240,
+          "quality": 0.86,
+          "districts": [
+            "east"
+          ],
+          "folio": "east-v2",
+          "edition_at": 19988,
+          "shelf_from": 19986,
+          "shelf_until": 20054,
+          "folio_ratio": 80.0,
+          "print_count": 2.0,
+          "shelf_walk": 12.0,
+          "east_extent": 4.0,
+          "jurisdiction_score": 60.0,
+          "crossing_error": 1.0,
+          "shoreline_span": 8.0,
+          "source_sheets": 2.0,
+          "revision_gap": 8.0,
+          "resolution_scale": 35.0,
+          "notarized_links": 1.0,
+          "archive_open_days": 20.0,
+          "notice_days": 4.0,
+          "retired_stock": 1.0,
+          "display_delay": 3.0,
+          "errata_pending": 0,
+          "verified_plates": 2.0,
+          "printing_offset": 3.0,
+          "closeout_hours": 12.0
+        },
+        {
+          "ref": "replacement-b",
+          "label": "旧河街渡口索引图",
+          "group": "south",
+          "field": "渡口 waterfront。工作登记更新后生效。",
+          "keywords": [
+            "河街图页",
+            "渡口"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.76,
+          "districts": [
+            "east"
+          ],
+          "folio": "second-family",
+          "edition_at": 19982,
+          "shelf_from": 20003,
+          "shelf_until": 20094,
+          "folio_ratio": 57.5,
+          "print_count": 3.0,
+          "shelf_walk": 10.0,
+          "east_extent": 3.0,
+          "jurisdiction_score": 66.25,
+          "crossing_error": 0.5,
+          "shoreline_span": 9.5,
+          "source_sheets": 2.0,
+          "revision_gap": 6.0,
+          "resolution_scale": 30.0,
+          "notarized_links": 2.0,
+          "archive_open_days": 24.0,
+          "notice_days": 5.0,
+          "retired_stock": 0.0,
+          "display_delay": 2.0,
+          "errata_pending": 0,
+          "verified_plates": 3.0,
+          "printing_offset": 2.0,
+          "closeout_hours": 9.5
+        },
+        {
+          "ref": "replacement-c",
+          "label": "东埠新河段附页",
+          "group": "north",
+          "field": "河街图页 渡口。东埠 候船 渡埠图。",
+          "keywords": [
+            "河街图页",
+            "渡口"
+          ],
+          "location_code": "focus-a",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.59,
+          "districts": [
+            "other"
+          ],
+          "folio": "east-v2",
+          "edition_at": 19968,
+          "shelf_from": 19980,
+          "shelf_until": 20023,
+          "folio_ratio": 102.5,
+          "print_count": 1.0,
+          "shelf_walk": 14.0,
+          "east_extent": 5.0,
+          "jurisdiction_score": 53.75,
+          "crossing_error": 1.5,
+          "shoreline_span": 6.5,
+          "source_sheets": 2.0,
+          "revision_gap": 10.0,
+          "resolution_scale": 40.0,
+          "notarized_links": 0.0,
+          "archive_open_days": 16.0,
+          "notice_days": 3.0,
+          "retired_stock": 2.0,
+          "display_delay": 4.0,
+          "errata_pending": 0.0,
+          "verified_plates": 1.0,
+          "printing_offset": 4.0,
+          "closeout_hours": 14.5
+        },
+        {
+          "ref": "replacement-d",
+          "label": "第二校本图签",
+          "group": "south",
+          "field": "渡口 waterfront。工作登记更新后生效。",
+          "keywords": [
+            "河街图页",
+            "渡口"
+          ],
+          "location_code": "focus-a",
+          "starts": 20080,
+          "ends": null,
+          "quality": 0.82,
+          "districts": [
+            "east"
+          ],
+          "folio": "second-family",
+          "edition_at": 20062,
+          "shelf_from": 20090,
+          "shelf_until": 20120,
+          "folio_ratio": 260.0,
+          "print_count": 4.0,
+          "shelf_walk": 18.0,
+          "east_extent": 12.0,
+          "jurisdiction_score": 78.75,
+          "crossing_error": 2.5,
+          "shoreline_span": 12.5,
+          "source_sheets": 4.0,
+          "revision_gap": 16.0,
+          "resolution_scale": 75.0,
+          "notarized_links": 2.0,
+          "archive_open_days": 32.0,
+          "notice_days": 6.0,
+          "retired_stock": 2.0,
+          "display_delay": 5.0,
+          "errata_pending": 1.0,
+          "verified_plates": 5.0,
+          "printing_offset": 6.0,
+          "closeout_hours": 19.5
+        }
+      ],
+      "district_boundaries": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "offers": [
+            "east",
+            "wharf"
+          ],
+          "requires": [
+            "east"
+          ],
+          "unknown": false
+        }
+      ],
+      "folio_lineage": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "field": "edition_at",
+          "ceiling": 20200,
+          "tenure": 1
+        }
+      ],
+      "publication_window": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "start_field": "shelf_from",
+          "end_field": "shelf_until",
+          "span": 30,
+          "cutoff": 0
+        }
+      ],
+      "retraction_registry": [
+        {
+          "ref": "desk-policy",
+          "starts": 19100,
+          "weight": 0.55,
+          "target": "replacement-a",
+          "mode": "deny",
+          "why": "printing_error",
+          "ends": 20000
+        }
+      ],
+      "map_locator": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 2,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    }
+  },
+  "demand": {
+    "query": "东埠 候船 渡埠图",
+    "at": 20000,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "district": "east",
+      "folio_hint": "east-v2",
+      "as_of": 20000,
+      "year_at": 20000,
+      "requested_scale": 80.0,
+      "queried_east_extent": 4.0,
+      "max_revision_gap": 8.0
+    }
+  },
+  "change": {
+    "command": "revise-operation",
+    "expected": 1,
+    "reason": "更新地名沿革时撤回图签，检索历史快照后复查撤回记录",
+    "operations": {
+      "placename_normalizer": [
+        {
+          "ref": "desk-phrase",
+          "form": "东埠",
+          "expansions": [
+            "渡口",
+            "waterfront"
+          ],
+          "scope": "desk",
+          "priority": 4,
+          "starts": 19700
+        }
+      ],
+      "map_cards": [
+        {
+          "ref": "replacement-b",
+          "label": "旧河街渡口索引图",
+          "group": "south",
+          "field": "渡口 waterfront。工作登记更新后生效。",
+          "keywords": [
+            "河街图页",
+            "渡口"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "districts": [
+            "east"
+          ],
+          "folio": "second-family",
+          "edition_at": 19982,
+          "shelf_from": 20003,
+          "shelf_until": 20094,
+          "print_count": 3.0,
+          "shelf_walk": 10.0,
+          "jurisdiction_score": 66.25,
+          "crossing_error": 0.5,
+          "shoreline_span": 9.5,
+          "revision_gap": 6.0,
+          "resolution_scale": 30.0,
+          "notarized_links": 2.0,
+          "archive_open_days": 24.0,
+          "notice_days": 5.0,
+          "retired_stock": 0.0,
+          "display_delay": 2.0,
+          "errata_pending": 0,
+          "verified_plates": 3.0,
+          "printing_offset": 2.0,
+          "closeout_hours": 9.5,
+          "printroom_ticket": {
+            "sheet_batch": "GZT-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "GZT:folio-ratio": {
+                "unit": "ratio",
+                "quantity": 57.5
+              },
+              "GZT:east-extent": {
+                "unit": "m",
+                "quantity": 3000.0
+              },
+              "GZT:source-sheets": {
+                "unit": "张",
+                "quantity": 2.0
+              }
+            }
+          }
+        },
+        {
+          "ref": "broken-inbound",
+          "label": "验收夹页",
+          "group": "north",
+          "starts": 20005,
+          "ends": 19995
+        },
+        {
+          "ref": "foreign-measurement",
+          "label": "旧河街渡口索引图",
+          "group": "south",
+          "field": "渡口 waterfront。工作登记更新后生效。",
+          "keywords": [
+            "河街图页",
+            "渡口"
+          ],
+          "location_code": "focus-b",
+          "starts": 19700,
+          "ends": null,
+          "quality": 0.94,
+          "districts": [
+            "east"
+          ],
+          "folio": "second-family",
+          "edition_at": 19982,
+          "shelf_from": 20003,
+          "shelf_until": 20094,
+          "print_count": 3.0,
+          "shelf_walk": 10.0,
+          "jurisdiction_score": 66.25,
+          "crossing_error": 0.5,
+          "shoreline_span": 9.5,
+          "revision_gap": 6.0,
+          "resolution_scale": 30.0,
+          "notarized_links": 2.0,
+          "archive_open_days": 24.0,
+          "notice_days": 5.0,
+          "retired_stock": 0.0,
+          "display_delay": 2.0,
+          "errata_pending": 0,
+          "verified_plates": 3.0,
+          "printing_offset": 2.0,
+          "closeout_hours": 9.5,
+          "printroom_ticket": {
+            "sheet_batch": "GZT-edition-b",
+            "signed_at": 19998,
+            "observations": {
+              "GZT:folio-ratio": {
+                "unit": "unknown-scale-GZT",
+                "quantity": 1
+              },
+              "GZT:east-extent": {
+                "unit": "m",
+                "quantity": 3000.0
+              },
+              "GZT:source-sheets": {
+                "unit": "张",
+                "quantity": 2.0
+              }
+            }
+          }
+        }
+      ],
+      "map_locator": [
+        {
+          "ref": "desk-delivery",
+          "group_cap": 1,
+          "min_score": 0,
+          "starts": 19880
+        }
+      ]
+    },
+    "withdrawals": {
+      "replacement-a": true
+    }
+  },
+  "degraded": {
+    "query": "东埠 候船 渡埠图",
+    "at": 20001,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "district": "east",
+      "folio_hint": "east-v2",
+      "as_of": 20000,
+      "year_at": 20000,
+      "requested_scale": 80.0,
+      "queried_east_extent": 4.0,
+      "max_revision_gap": 8.0
+    }
+  },
+  "restore": {
+    "command": "restore-prior",
+    "expected": 2,
+    "reason": "恢复上次经核验的发布",
+    "restore": 1
+  },
+  "recheck": {
+    "query": "东埠 候船 渡埠图",
+    "at": 20005,
+    "actor": "operator",
+    "scope": "desk",
+    "limit": 5,
+    "facts": {
+      "district": "east",
+      "folio_hint": "east-v2",
+      "as_of": 20000,
+      "year_at": 20000,
+      "requested_scale": 80.0,
+      "queried_east_extent": 4.0,
+      "max_revision_gap": 8.0
+    }
+  }
+}

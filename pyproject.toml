@@ -1,0 +1,11 @@
+[project]
+name = "gazetteamend"
+version = "0.1.0"
+description = "地方志地图勘误索引"
+requires-python = ">=3.11"
+dependencies = []
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
+addopts = "-p no:cacheprovider"
